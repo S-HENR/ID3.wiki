@@ -4,7 +4,7 @@ In order to integrate a translation API to the project, we have been lonking for
 
 Take a look on the analysis.
 
-- [Apertium](Apertium.md)
+- [Apertium](Apertium)
 
 - AWS Translate
 
