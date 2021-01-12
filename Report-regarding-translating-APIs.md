@@ -8,4 +8,4 @@ Take a look on the analysis.
 
 - AWS Translate
 
-- DeepL
+- [DeepL] (DeepL)
