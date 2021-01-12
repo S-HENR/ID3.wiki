@@ -6,4 +6,4 @@
 
 ## Disadvantages
 
-## Why we didn't choose it
+## Choice
