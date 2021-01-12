@@ -10,4 +10,4 @@ DeepL includes a translation API with limitations depending on the subscription 
 
 ## Choice
 
-For our case this isn't the best option, sadly was really important the fact of having Latvian as a translation language and DeepL doesn`t provide it. Also we have to get one of the subscription in order to not overcall the API and there are another free options availables.
+For our case this isn't the best option, sadly was really important the fact of having Latvian as a translation language and DeepL doesn't provide it. Also we have to get one of the subscription in order to not overcall the API and there are another free options availables.
