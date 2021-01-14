@@ -14,7 +14,13 @@ Because of a precedent satisfying experience with AWS services, we chose to use 
 
 Further more, the advantageous pay-as-you-go pricing model also has a free tier, allowing us to translate up to 2 million characters per months for free, for a limited time of 12 months.
 
-After that, it costs 15$ per million of characters
+After that, it costs 15$ per million of characters.
+
+So in short, we selected AWS Translate because of :
+- The high availability of the service.
+- The great number of languages covered.
+- The advantageous pricing model.
+- The neuron-network technology, which from our tests, gave the best results.
 
 ## Implementation
 
@@ -50,4 +56,6 @@ The translator service has been built with a NodeJS framework called [NestJS](ht
 
 NestJS allows to nicely build webServices with a rigorous type control, and is packaged with a lot of tools that allow to nicely handle exceptions.
 
-Just as the other service, the service is packed up as a Docker image, and orchestrated with the rest of the services thanks to Docker Swarm
+Just as the other service, the service is packed up as a Docker image, and orchestrated with the rest of the services thanks to Docker Swarm.
+
+The documentation of the "translator service" is available in the `Readme.md` at the root of the `translator/` folder.
