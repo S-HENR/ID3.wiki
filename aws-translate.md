@@ -2,15 +2,17 @@
 
 ## Description
 
-AWS Translate is a product available on the cloud platfrom Amazon Web Services.
-The service allows to provide a translation in a very short time, from anywhere in the world, due the large number of 16 regions (Whole europe, USA, Indonesia & more) equipped with AWS datacenters.
+[AWS Translate](https://aws.amazon.com/translate/) is a product available on the cloud platfrom Amazon Web Services.
+The service allows to provide a translation in a very short time, from anywhere in the world, due the large number of [16 regions (Whole europe, USA, Indonesia & more)](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/?nc1=h_ls) equipped with AWS datacenters.
 On top of that, the service covers translation to up to 71 different languages, and has a pay-as-you-go model pricing.
 
 The technology itself is based on a neural network, allowing to capture the whole context of the sentence. AWS translate exposes an API that can you can query to translate your sentences, without specifying the original language since it's automatically detected
 
 ## Choice
 
-Because of a precedent satisfying experience with AWS services, we chose to use AWS Translate to create a translation service in our project. Further more, the advantageous pay-as-you-go pricing model also has a free tier, allowing us to translate up to 2 million characters per months for free, for a limited time of 12 months.
+Because of a precedent satisfying experience with AWS services, we chose to use AWS Translate to create a translation service in our project. 
+
+Further more, the advantageous pay-as-you-go pricing model also has a free tier, allowing us to translate up to 2 million characters per months for free, for a limited time of 12 months.
 
 After that, it costs 15$ per million of characters
 
@@ -26,6 +28,10 @@ The translator service acts then as an intermediary between the AWS Translate se
 
 **Web Client** => **Translator Service** => **AWS Translate**
 
+<div align='center'>
+<img src="IA_ARCHI-Page-2.png">
+</div>
+
 This implementation might seem a bit "too much", but gave us one great advantage.
 
 Since the translating queries are numerous and often quite the same (translate the homepage, and the same form each time), and that we wanted to avoid a over-billing for the use of AWS Translate service, we implemented a 5 days caching on our own translating service.
@@ -34,4 +40,12 @@ This means that when a translating request comes to our service, it will first l
 
 If the query hasn't already been made, then it will dial with the AWS Translate service, and save the query+response association.
 
-This allows to achieve a great performance when requesting a translation, without an expensive billing for using this AWS product.
+This allows to achieve a great performance when requesting a translation, along with a better control of our AWS billing.
+
+### Technical details
+
+The translator service has been built with a NodeJS framework called [NestJS](https://nestjs.com/). The choice of this framework was purely personal, and for the sake of implementing a service with a different language than Go (already used for the postgre service) and Python (already used for the id3 service).
+
+NestJS allows to nicely build webServices with a rigorous type control, and is packaged with a lot of tools that allow to nicely handle exceptions.
+
+Just as the other service, the service is packed up as a Docker image, and orchestrated with the rest of the services thanks to Docker Swarm
