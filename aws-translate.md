@@ -24,6 +24,8 @@ The "translator service" exposes an REST API modeled for our needs, and dials di
 
 We could have communicated with the AWS Translate service directly from the web client, but we wanted to keep this service-oriented building approach, and the business capability of the translating service was clearly defined : provide a translation for the form and the welcome page.
 
+This approach allow us to keep each codebase clean, and organized around business capabilities.
+
 The translator service acts then as an intermediary between the AWS Translate service, and the web client.
 
 **Web Client** => **Translator Service** => **AWS Translate**
