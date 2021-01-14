@@ -18,9 +18,9 @@ After that, it costs 15$ per million of characters
 
 ## Implementation
 
-Because we had started implementing a service oriented architecture, we kept doing so, and created the translator service.
+Because we had started implementing a service oriented architecture, we kept doing so, and created another service that we named "translator service".
 
-The translator service exposes an REST API which dials directly with the AWS Translate API. 
+The "translator service" exposes an REST API modeled for our needs, and dials directly with the AWS Translate API behind the curtains. 
 
 We could have communicated with the AWS Translate service directly from the web client, but we wanted to keep this service-oriented building approach, and the business capability of the translating service was clearly defined : provide a translation for the form and the welcome page.
 
@@ -32,13 +32,13 @@ The translator service acts then as an intermediary between the AWS Translate se
 <img src="IA_ARCHI-Page-2.png">
 </div>
 
-This implementation might seem a bit "too much", but gave us one great advantage.
+This implementation might seem a bit "too much" at first sight, but gave us one great advantage.
 
-Since the translating queries are numerous and often quite the same (translate the homepage, and the same form each time), and that we wanted to avoid a over-billing for the use of AWS Translate service, we implemented a 5 days caching on our own translating service.
+Indeed, since the translating queries made by the web-client are numerous and often quite the same (translate the homepage, and the same form each time), and that we wanted to avoid a over-billing for the use of the AWS Translate service, we implemented a 5-days-caching in our own translating service.
 
-This means that when a translating request comes to our service, it will first look in the cache if the request has already been made. If so, it won't query the AWS translate service but use the cached response.
+This means that when a translating request comes to our "translator service", it will first look in the cache if the request has already been made. If so, it won't query the AWS translate service but use the cached response.
 
-If the query hasn't already been made, then it will dial with the AWS Translate service, and save the query+response association.
+If the query hasn't already been made, then it will dial with the AWS Translate service, and save the query+response association in the cache.
 
 This allows to achieve a great performance when requesting a translation, along with a better control of our AWS billing.
 
