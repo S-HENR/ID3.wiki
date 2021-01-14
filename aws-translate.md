@@ -4,9 +4,9 @@
 
 [AWS Translate](https://aws.amazon.com/translate/) is a product available on the cloud platfrom Amazon Web Services.
 The service allows to provide a translation in a very short time, from anywhere in the world, due the large number of [16 regions (Whole europe, USA, Indonesia & more)](https://aws.amazon.com/about-aws/global-infrastructure/regions_az/?nc1=h_ls) equipped with AWS datacenters.
-On top of that, the service covers translation to up to 71 different languages, and has a pay-as-you-go model pricing.
+On top of that, the service covers translations between 71 different languages, and has a pay-as-you-go model pricing.
 
-The technology itself is based on a neural network, allowing to capture the whole context of the sentence. AWS translate exposes an API that can you can query to translate your sentences, without specifying the original language since it's automatically detected
+The technology itself is based on a neural network, allowing to capture the whole context of the sentence. AWS translate exposes an API that can you can query to translate your sentences, without specifying the original language since it's automatically detected.
 
 ## Choice
 
