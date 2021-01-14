@@ -6,6 +6,6 @@ Take a look on the analysis.
 
 - [Apertium](Apertium)
 
-- AWS Translate
+- [AWS Translate](aws-translate.md)
 
 - [DeepL](DeepL)
